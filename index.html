@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- The doctype tells the browser this is a modern HTML5 page. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- The viewport tag is what makes the page scale properly on phones. Without it, mobile browsers zoom out. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corner Cup | Coffee on Elm Street</title>
+  <meta name="description" content="Corner Cup is a neighborhood coffee shop with espresso, pastries, and a quiet back room.">
+
+  <!-- ICONS: the small picture in the browser tab, and the one used if someone saves the site to their iPhone home screen. -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Tints the browser's toolbar on some phones to match the header. -->
+  <meta name="theme-color" content="#1f3d36">
+
+  <!-- The page's one official address, so search engines don't treat copies (like with or without "www") as different pages.
+       If the site ever moves to a new address, update it here and in the og: tags below. -->
+  <link rel="canonical" href="https://npsanga.github.io/corner-cup/">
+
+  <!-- SOCIAL PREVIEW (Open Graph): the title, text, and picture shown when the link is shared in a text, on Facebook, LinkedIn, Slack, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Corner Cup | Coffee on Elm Street">
+  <meta property="og:description" content="Small-batch espresso and fresh pastries on the corner of Elm and 4th.">
+  <meta property="og:url" content="https://npsanga.github.io/corner-cup/">
+  <meta property="og:image" content="https://npsanga.github.io/corner-cup/images/social-card.jpg">
+  <meta property="og:image:alt" content="Corner Cup: Good coffee, no rush.">
+  <!-- Asks X (Twitter) to show the large-picture version of the preview. -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Links the separate CSS file that controls how everything looks. -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Starts downloading the hero photo right away, instead of waiting until the CSS asks for it. -->
+  <link rel="preload" as="image" href="hero-small.webp" fetchpriority="high">
+  <!-- "defer" loads the JavaScript after the HTML is ready, so it can find the elements below. -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Hidden until a keyboard user presses Tab: lets them jump past the header straight to the content. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the shop name and navigation links. Each link jumps to a section by matching its id. -->
+  <header class="site-header">
+    <a class="logo" href="#home">Corner Cup</a>
+    <!-- This button only shows on phones. script.js makes it open and close the menu. -->
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Navigation</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Visit</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HOME: the first thing visitors see. It should say what the shop is and give them a next step. -->
+    <section id="home" class="hero">
+      <h1>Good coffee, no rush.</h1>
+      <p>Small-batch espresso and fresh pastries on the corner of Elm and 4th.</p>
+      <!-- The "open now" message is filled in by script.js. -->
+      <p class="open-status" id="open-status"></p>
+      <a class="button" href="#menu">See the menu</a>
+    </section>
+
+    <!-- MENU: a list of items with prices. Each item uses the same structure so one CSS rule styles them all. -->
+    <section id="menu" class="section">
+      <h2>Menu</h2>
+      <div class="menu-grid">
+
+        <div class="menu-group">
+          <!-- width/height let the browser save the right space before the photo loads, so the page doesn't jump.
+               loading="lazy" waits to download the photo until the visitor scrolls near it. -->
+          <img src="images/menu-coffee.webp" alt="A latte with leaf art on a wooden table" width="800" height="533" loading="lazy">
+          <h3>Coffee</h3>
+          <ul>
+            <li><span>Drip coffee</span><span>$3.00</span></li>
+            <li><span>Americano</span><span>$3.75</span></li>
+            <li><span>Latte</span><span>$4.75</span></li>
+            <li><span>Cappuccino</span><span>$4.50</span></li>
+            <li><span>Cold brew</span><span>$4.25</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <img src="images/menu-not-coffee.webp" alt="Two glasses of hot chocolate topped with whipped cream" width="800" height="530" loading="lazy">
+          <h3>Not coffee</h3>
+          <ul>
+            <li><span>Hot chocolate</span><span>$4.00</span></li>
+            <li><span>Chai latte</span><span>$4.75</span></li>
+            <li><span>Loose-leaf tea</span><span>$3.50</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <img src="images/menu-pastries.webp" alt="A tray of fresh-baked croissants" width="800" height="531" loading="lazy">
+          <h3>Pastries</h3>
+          <ul>
+            <li><span>Butter croissant</span><span>$3.75</span></li>
+            <li><span>Blueberry muffin</span><span>$3.50</span></li>
+            <li><span>Cinnamon roll</span><span>$4.25</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT: the story section. Short text, split in two columns on wide screens (see the CSS). -->
+    <section id="about" class="section section-alt">
+      <h2>About us</h2>
+      <div class="about-text">
+        <p>Corner Cup opened in 2019 in a former hardware store. We kept the old wooden counter and added an espresso machine.</p>
+        <p>We roast with a local roaster, bake every morning, and keep a back room quiet for people who need to study or work.</p>
+      </div>
+    </section>
+
+    <!-- GALLERY: a grid of photos that shows what the shop feels like. -->
+    <section id="gallery" class="section">
+      <h2>Inside Corner Cup</h2>
+      <div class="gallery-grid">
+        <img src="images/gallery-1.webp" alt="A barista pouring water from a copper kettle into a pour-over dripper" width="800" height="533" loading="lazy">
+        <img src="images/gallery-2.webp" alt="A glass of pour-over coffee beside a carafe on a wooden brew bar" width="800" height="533" loading="lazy">
+        <img src="images/gallery-3.webp" alt="A hand holding unroasted coffee beans over a full bowl" width="800" height="533" loading="lazy">
+        <img src="images/gallery-4.webp" alt="A latte on a saucer at a quiet window counter" width="800" height="533" loading="lazy">
+        <img src="images/gallery-5.webp" alt="Cookies under glass domes on the pastry counter" width="800" height="533" loading="lazy">
+        <img src="images/gallery-6.webp" alt="A barista pulling an espresso shot" width="800" height="533" loading="lazy">
+      </div>
+    </section>
+
+    <!-- CONTACT: the practical info people look for first: hours, address, and a way to reach you. -->
+    <section id="contact" class="section">
+      <h2>Visit us</h2>
+      <div class="contact-grid">
+
+        <div>
+          <h3>Hours</h3>
+          <!-- A table is the right tool here because hours are real rows and columns of data. -->
+          <table class="hours">
+            <tbody>
+              <!-- <th scope="row"> marks the day as the label for its row, so screen readers say "Saturday, 7:30 am - 5:00 pm". -->
+              <tr><th scope="row">Monday - Friday</th><td>6:30 am - 6:00 pm</td></tr>
+              <tr><th scope="row">Saturday</th><td>7:30 am - 5:00 pm</td></tr>
+              <tr><th scope="row">Sunday</th><td>8:00 am - 3:00 pm</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Find us</h3>
+          <address>
+            214 Elm Street<br>
+            Springfield, IL 62701<br>
+            <!-- Opens Google Maps with directions from wherever the visitor is. -->
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=214+Elm+Street+Springfield+IL+62701">Get directions</a><br>
+            <!-- "tel:" links start a phone call when tapped on a phone. -->
+            <a href="tel:+15550140199">(555) 014-0199</a>
+          </address>
+        </div>
+
+        <!-- The form sends messages to Formspree, which emails them to you.
+             "action" is where the data goes. Replace YOUR_FORM_ID with the ID from your Formspree dashboard.
+             script.js sends it in the background so visitors stay on the page. -->
+        <form id="contact-form" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <h3>Send us a message</h3>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+
+          <!-- Spam trap: people never see this field, but spam bots fill in every field they find.
+               If it has anything in it, Formspree throws the message away. -->
+          <input type="text" name="_gotcha" style="display: none" tabindex="-1" autocomplete="off">
+
+          <button class="button" type="submit">Send message</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: small closing line. -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Corner Cup. A fictional coffee shop for practice.</p>
+  </footer>
+
+</body>
+</html>

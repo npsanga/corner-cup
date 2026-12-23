@@ -1,0 +1,301 @@
+/* ==========================================================
+   COLORS AND FONTS
+   CSS variables let you change the whole look from one place.
+   Try editing --accent or --green and saving to see the effect.
+   ========================================================== */
+:root {
+  --bg: #f4f6f2;        /* page background */
+  --bg-alt: #e6ece5;    /* background for alternating sections */
+  --green: #1f3d36;     /* main dark color: header, hero, text */
+  --accent: #e3a72f;    /* mustard yellow for buttons and highlights */
+  --text: #1c1f1d;      /* body text */
+  --muted: #55605b;     /* secondary text */
+
+  /* Spacing scale: reuse these three sizes so gaps look consistent across the page. */
+  --space-sm: 1rem;     /* between small things, like gallery photos */
+  --space-md: 2.5rem;   /* between columns */
+  --space-lg: 4rem;     /* above and below each section */
+
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==========================================================
+   BASE STYLES
+   These apply to the whole page.
+   ========================================================== */
+
+/* border-box makes widths include padding, which makes layout math simpler. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Smooth scrolling when clicking nav links. */
+html { scroll-behavior: smooth; }
+
+/* When a nav link jumps to a section, stop this far from the top so the sticky header doesn't cover the heading. */
+section { scroll-margin-top: 4.5rem; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); }   /* clamp = min, preferred, max size */
+h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+h3 { font-size: 1.25rem; }
+
+a { color: inherit; }
+
+/* Visible outline when navigating with the keyboard (an accessibility basic). */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The skip link sits just above the top of the screen, and slides into view when it gets keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 20;               /* above the sticky header (z-index 10) */
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--green);
+  font-weight: bold;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ==========================================================
+   HEADER AND NAVIGATION
+   ========================================================== */
+.site-header {
+  position: sticky;          /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;               /* keeps the header above other content */
+  display: flex;             /* flexbox puts the logo and nav on one row */
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  background: var(--green);
+  color: #fff;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-nav { display: flex; gap: 1.5rem; }
+.site-nav a {
+  text-decoration: none;
+  text-underline-offset: 0.35em;     /* how far below the text the underline sits */
+  transition: color 0.2s;            /* fade the color change over 0.2 seconds */
+}
+.site-nav a:hover,
+.site-nav a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+/* The menu button is hidden on large screens. */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   HERO (the home section)
+   ========================================================== */
+.hero {
+  /* Two layers: a see-through green on top (so white text stays readable), the photo underneath. */
+  background:
+    linear-gradient(rgba(31, 61, 54, 0.75), rgba(31, 61, 54, 0.75)),
+    url("hero-small.webp") center / cover no-repeat;
+  background-color: var(--green);   /* shown while the photo loads, or if it's missing */
+  color: #fff;
+  padding: 7rem 1.25rem 7.5rem;
+  text-align: center;
+}
+.hero p { max-width: 34rem; margin: 0 auto 1rem; }
+.open-status {
+  font-weight: bold;
+  color: var(--accent);
+  /* A solid green pill behind the yellow text, so it stays readable over the light parts of the photo. */
+  width: fit-content;        /* only as wide as the text; the auto margins from .hero p center it */
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;      /* a huge radius rounds the ends fully */
+  background: var(--green);
+}
+.open-status:empty { display: none; }   /* hide the pill until script.js fills in the message */
+
+/* Shared button style, also used on the form. */
+.button {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.6rem;
+  background: var(--accent);
+  color: var(--green);
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+/* On hover (or keyboard focus) the button lightens and lifts slightly, with a soft shadow underneath. */
+.button:hover,
+.button:focus-visible {
+  background: #f0bb4d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================
+   GENERIC SECTIONS
+   ========================================================== */
+.section {
+  padding: var(--space-lg) 1.25rem;
+  max-width: 62rem;      /* keeps lines of text from getting too wide */
+  margin: 0 auto;
+}
+
+/* The alternate section spans full width, so we give it padding via a wrapper trick:
+   a full-width background with content centered by the padding below. */
+.section-alt {
+  max-width: none;
+  background: var(--bg-alt);
+  /* "+ 1.25rem" matches the inner padding of normal sections, so the text lines up with them. */
+  padding-left: max(1.25rem, calc((100% - 62rem) / 2 + 1.25rem));
+  padding-right: max(1.25rem, calc((100% - 62rem) / 2 + 1.25rem));
+}
+
+/* ==========================================================
+   MENU
+   ========================================================== */
+.menu-grid {
+  display: grid;                                          /* grid = rows and columns */
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); /* as many columns as fit */
+  gap: var(--space-md);
+}
+
+.menu-group ul { list-style: none; margin: 0; padding: 0; }
+.menu-group li {
+  display: flex;
+  justify-content: space-between;     /* name on the left, price on the right */
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #cfd8d0;
+}
+
+/* Photos in the menu cards and the gallery share one shape and style. */
+.menu-group img,
+.gallery-grid img {
+  display: block;            /* removes the small gap browsers leave under inline images */
+  width: 100%;               /* fill the card or grid cell */
+  height: auto;
+  aspect-ratio: 3 / 2;       /* every photo the same shape, even if the files differ slightly */
+  object-fit: cover;         /* crop to fit that shape instead of squashing */
+  border-radius: 6px;
+}
+.menu-group img { margin-bottom: var(--space-sm); }
+
+/* ==========================================================
+   GALLERY
+   ========================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));  /* 3 columns on wide screens, fewer on narrow */
+  gap: var(--space-sm);
+}
+/* Hovering a gallery photo grows it a little and adds a shadow, so it seems to lift off the page. */
+.gallery-grid img { transition: transform 0.3s, box-shadow 0.3s; }
+.gallery-grid img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================
+   ABOUT
+   ========================================================== */
+.about-text { max-width: 40rem; }
+.about-text p { margin: 0 0 1rem; }
+
+/* ==========================================================
+   CONTACT
+   ========================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-md);
+}
+
+.hours { border-collapse: collapse; margin-bottom: 1.5rem; width: 100%; }
+.hours th, .hours td { padding: 0.4rem 0; border-bottom: 1px solid #cfd8d0; }
+.hours th { text-align: left; font-weight: normal; }   /* undo the browser's default bold, centered headers */
+.hours td:last-child { text-align: right; }
+
+address { font-style: normal; }
+
+.contact-form label { display: block; margin-top: 1rem; font-weight: bold; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.7rem;
+  font: inherit;
+  border: 1px solid #9aa89f;
+  border-radius: 4px;
+  background: #fff;
+}
+.form-note { color: var(--green); font-weight: bold; }
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.site-footer {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  background: var(--green);
+  color: #cfd8d0;
+}
+.site-footer p { margin: 0; }
+
+/* ==========================================================
+   MOBILE LAYOUT
+   A media query applies these rules only on screens 640px wide or less.
+   ========================================================== */
+@media (max-width: 640px) {
+  .nav-toggle { display: block; }     /* show the Menu button */
+
+  .site-header { flex-wrap: wrap; }   /* let the nav drop to its own row */
+
+  .site-nav {
+    display: none;                    /* hidden until the button is clicked */
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+  /* script.js adds the class "open" to show the menu. */
+  .site-nav.open { display: flex; }
+
+  .hero { padding: 3.5rem 1.25rem 4rem; }
+  .section { padding: 3rem 1.25rem; }
+}
+
+/* Respect people who turn off animations in their device settings. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* No lifting or growing: colors still change, but nothing moves. */
+  .button, .gallery-grid img { transition: none; }
+  .button:hover, .button:focus-visible, .gallery-grid img:hover { transform: none; }
+}

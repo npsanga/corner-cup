@@ -1,0 +1,8 @@
+# Files git should skip (they stay on your Mac, but never go to GitHub).
+
+# My hand-written practice files
+practice.html
+practice.css
+
+# Folder settings macOS creates on its own
+.DS_Store
